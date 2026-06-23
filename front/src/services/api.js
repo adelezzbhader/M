@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const API_BASE = '/api';
+const API_BASE = 'https://tantawy.pythonanywhere.com/api';
 
 let isRefreshing = false;
 let failedQueue = [];
@@ -117,8 +117,8 @@ export const workersAPI = {
   create: (data) => api.post('/workers/create/', data),
   myProfile: () => api.get('/workers/me/'),
   updateMyProfile: (data) => api.patch('/workers/me/', data),
-  myRatings: () => api.get('/workers/my-ratings/'),
-  ratings: (id) => api.get(`/workers/${id}/ratings/`),
+  myRatings: () => api.get('/ratings/worker/me/'),
+  ratings: (id) => api.get(`/ratings/worker/${id}/`),
 };
 
 export const ordersAPI = {
@@ -128,7 +128,7 @@ export const ordersAPI = {
   accept: (id) => api.post(`/orders/${id}/accept/`),
   reject: (id) => api.post(`/orders/${id}/reject/`),
   cancel: (id) => api.post(`/orders/${id}/cancel/`),
-  markFinished: (id) => api.post(`/orders/${id}/mark-finished/`),
+  markFinished: (id) => api.post(`/orders/${id}/complete/`),
   confirmCompletion: (id) => api.post(`/orders/${id}/confirm-completion/`),
 };
 

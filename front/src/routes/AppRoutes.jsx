@@ -1,5 +1,5 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
-import { AuthProvider } from '../context/AuthContext';
+import { BrowserRouter, Routes, Route, Navigate, useNavigate } from 'react-router-dom';
+import { AuthProvider, useAuth } from '../context/AuthContext';
 import ProtectedRoute from './ProtectedRoute';
 import PublicRoute from './PublicRoute';
 import LandingPage from '../pages/LandingPage';
@@ -13,6 +13,31 @@ import Workers from '../pages/admin/Workers';
 import Categories from '../pages/admin/Categories';
 import Orders from '../pages/admin/Orders';
 import Ratings from '../pages/admin/Ratings';
+
+function UnauthorizedPage() {
+  const { logout } = useAuth();
+  const navigate = useNavigate();
+  const handleLogout = () => { logout(); navigate('/login', { replace: true }); };
+  return (
+    <div className="container-fluid vh-100 d-flex justify-content-center align-items-center" style={{ backgroundColor: '#f1f5f9' }}>
+      <div className="text-center">
+        <h1 className="display-3 fw-bold" style={{ color: '#ef4444' }}>403</h1>
+        <h4 className="fw-bold mb-2" style={{ color: '#1e293b' }}>Unauthorized Access</h4>
+        <p className="text-muted mb-4">You do not have permission to access this page.</p>
+        <div className="d-flex gap-3 justify-content-center">
+          <a href="/" className="btn text-white px-4 py-2" style={{ background: '#6366f1', border: 'none', borderRadius: '10px' }}>
+            <i className="bi bi-house-door me-2"></i>
+            Back to Home
+          </a>
+          <button onClick={handleLogout} className="btn px-4 py-2" style={{ background: '#ef4444', color: 'white', border: 'none', borderRadius: '10px' }}>
+            <i className="bi bi-box-arrow-right me-2"></i>
+            Logout
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 function AppRoutes() {
   return (
@@ -48,19 +73,7 @@ function AppRoutes() {
             <Route path="ratings" element={<Ratings />} />
           </Route>
 
-          <Route path="/unauthorized" element={
-            <div className="container-fluid vh-100 d-flex justify-content-center align-items-center" style={{ backgroundColor: '#f1f5f9' }}>
-              <div className="text-center">
-                <h1 className="display-3 fw-bold" style={{ color: '#ef4444' }}>403</h1>
-                <h4 className="fw-bold mb-2" style={{ color: '#1e293b' }}>Unauthorized Access</h4>
-                <p className="text-muted mb-4">You do not have permission to access this page.</p>
-                <a href="/" className="btn text-white px-4 py-2" style={{ background: '#6366f1', border: 'none', borderRadius: '10px' }}>
-                  <i className="bi bi-house-door me-2"></i>
-                  Back to Home
-                </a>
-              </div>
-            </div>
-          } />
+          <Route path="/unauthorized" element={<UnauthorizedPage />} />
 
           <Route path="*" element={<NotFound />} />
         </Routes>
